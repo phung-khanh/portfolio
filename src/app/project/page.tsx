@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { FaChartPie, FaProjectDiagram } from "react-icons/fa";
 
+const SELECTED_REPOS = ["final", "portfolio", "tiemlen-fe"];
+
 export default function Projects() {
   interface Repository {
     id: number;
@@ -21,8 +23,6 @@ export default function Projects() {
   const [repos, setRepos] = useState<Repository[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("projects");
-
-  const selectedRepos = [, "final", "portfolio", "tiemlen-fe"];
 
   useEffect(() => {
     const loadRepos = async () => {
@@ -42,7 +42,7 @@ export default function Projects() {
 
         const allRepos = [...personalRepos, ...orgRepos1, ...orgRepos2];
         const filteredRepos = allRepos.filter((repo) =>
-          selectedRepos.includes(repo.name),
+          SELECTED_REPOS.includes(repo.name),
         );
 
         setRepos(filteredRepos);

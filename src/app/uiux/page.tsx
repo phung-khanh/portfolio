@@ -6,19 +6,19 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FaChartLine, FaLayerGroup } from "react-icons/fa";
 
+const SELECTED_REPOS = [
+  "DevPlus_QuizWebsiteAI",
+  "final",
+  "noel",
+  "portfolio",
+  "Enterprise-Web-Development_1640",
+];
+
 export default function ProjectsPage() {
   const [repos, setRepos] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState("all");
 
   const GITHUB_USER = "phung-khanh";
-  const selectedRepos = [
-    "DevPlus_QuizWebsiteAI",
-    "final",
-    "noel",
-    "portfolio",
-    "Enterprise-Web-Development_1640",
-  ];
 
   useEffect(() => {
     const loadData = async () => {
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           fetchOrgRepositories("COMP1640-Greenwich"),
         ]);
         const combined = [...personal, ...org1, ...org2].filter((r) =>
-          selectedRepos.includes(r.name),
+          SELECTED_REPOS.includes(r.name),
         );
         setRepos(combined);
       } catch (e) {
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
             {/* Custom UX Quote hoặc Trạng thái */}
             <div className="bg-gradient-to-br from-blue-600/20 to-purple-600/20 border border-blue-500/30 rounded-xl p-6">
               <p className="italic text-blue-100 italic">
-                "Design is not just what it looks like, it's how it works."
+                &quot;Design is not just what it looks like, it&apos;s how it works.&quot;
               </p>
               <div className="mt-4 flex items-center gap-2 text-xs font-mono text-blue-400">
                 <span className="relative flex h-2 w-2">

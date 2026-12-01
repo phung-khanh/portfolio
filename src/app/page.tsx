@@ -1,5 +1,5 @@
 "use client";
-import Type from "@/features/Home/Components/TypeWriter";
+import Type from "@/components/Home/Components/TypeWriter";
 import ava from "@/shared/assets/avatar.jpeg";
 import { motion } from "framer-motion";
 import Link from "next/link";

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="9476b33e-7633-46ad-bb80-3fc9f89730a0" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/ngocanh.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/project/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/project/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/video/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Home/Components/Footer.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Home/Components/Header.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Home/Components/LanguageGraph.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Home/Components/SpotifyPlayer.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Home/Components/TypeWriter.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Project/Components/CommitTree.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Project/Components/GitHubStatus.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Project/Components/ProjectCard.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Video/Components/VideoCard.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/Video/Components/VideoPlayer.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/api/github/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/api/github/types/ICommitData.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/api/github/types/IRepo.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/api/github/types/IUserStats.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/lib/config/videos.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/types/spotify.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/types/video.ts" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="3CobkYwza0x4C2t487FrfBerESU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "yarn",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "/Users/hnahk/Documents/deadline/mini-ts-project/portfolio/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="npm.Next.js: server-side">
+    <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="Next.js: server-side" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-b63d5a1f7c97-b61e75351b1f-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.22158.340" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9476b33e-7633-46ad-bb80-3fc9f89730a0" name="Changes" comment="" />
+      <created>1777055013841</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1777055013841</updated>
+      <workItem from="1777055014865" duration="26000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

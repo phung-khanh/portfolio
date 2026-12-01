@@ -1,32 +1,39 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { motion } from "framer-motion";
 import { useState } from "react";
 
-const projectImages = {
-  chuctet2025:
-    "https://gomsuhcm.com/wp-content/uploads/2023/11/background-thiep-tet-13.jpg",
+const PROJECT_IMAGES: Record<string, string> = {
+  "tiemlen-fe": "/tiemlen.png",
   noel: "https://cdn-media.sforum.vn/storage/app/media/ctv_seo10/background-noel-48.jpg",
   final:
     "https://www.shutterstock.com/image-vector/super-sale-header-banner-design-260nw-1663164736.jpg",
-  DevPlus_QuizWebsiteAI: "/quiz.png",
+  devplus_quizwebsiteai: "/quiz.png",
   portfolio: "/portfolio.png",
 };
 
-export default function ProjectCard({
-  project,
-}: {
-  project: {
-    name: string;
-    language?: string;
-    stars?: number;
-    forks?: number;
-    description?: string;
-    topics?: string[];
-    html_url: string;
-    homepage?: string;
-  };
-}) {
+const FALLBACK_IMAGE = "/placeholder.svg?height=200&width=400";
+
+function getProjectImage(repoName: string): string {
+  const normalizedKey = repoName.trim().toLowerCase();
+  return PROJECT_IMAGES[normalizedKey] ?? FALLBACK_IMAGE;
+}
+
+export interface ProjectItem {
+  name: string;
+  language?: string;
+  stars?: number;
+  forks?: number;
+  description?: string;
+  topics?: string[];
+  html_url: string;
+  homepage?: string;
+}
+
+export default function ProjectCard({ project }: { project: ProjectItem }) {
   const [isHovered, setIsHovered] = useState(false);
+  const imageSrc = getProjectImage(project.name);
 
   return (
     <motion.div
@@ -38,29 +45,30 @@ export default function ProjectCard({
       {/* Project Image */}
       <div className="relative">
         <img
-          src={
-            projectImages[project.name as keyof typeof projectImages] ||
-            "https://v0.dev/placeholder.svg?height=200&width=400"
-          }
+          src={imageSrc}
           alt={project.name}
           className="w-full h-44 object-cover rounded-t-2xl"
           onError={(e) => {
-            e.currentTarget.src =
-              "https://v0.dev/placeholder.svg?height=200&width=400";
+            if (
+              e.currentTarget.src !==
+              window.location.origin + FALLBACK_IMAGE
+            ) {
+              e.currentTarget.src = FALLBACK_IMAGE;
+            }
           }}
         />
         <div
-          className={`absolute inset-0 bg-black opacity-60 transition-opacity ${
+          className={`absolute inset-0 bg-black transition-opacity ${
             isHovered ? "opacity-80" : "opacity-60"
           }`}
-        ></div>
+        />
         <div className="absolute bottom-2 left-3 flex items-center gap-2">
           <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded-lg shadow">
             {project.language || "JavaScript"}
           </span>
           <div className="flex items-center text-gray-300 text-xs space-x-3">
-            <div className="flex items-center">⭐ {project.stars || 0}</div>
-            <div className="flex items-center">🔀 {project.forks || 0}</div>
+            <span>⭐ {project.stars ?? 0}</span>
+            <span>🔀 {project.forks ?? 0}</span>
           </div>
         </div>
       </div>
@@ -76,7 +84,7 @@ export default function ProjectCard({
         <div className="flex flex-wrap gap-2 mt-3">
           {project.topics?.slice(0, 3).map((topic, i) => (
             <span
-              key={i}
+              key={`${topic}-${i}`}
               className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded-md"
             >
               {topic}

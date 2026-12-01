@@ -1,5 +1,5 @@
-import Footer from "@/features/Home/Components/Footer";
-import Header from "@/features/Home/Components/Header";
+import Footer from "@/components/Home/Components/Footer";
+import Header from "@/components/Home/Components/Header";
 import "@/shared/styles/globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import React from "react";

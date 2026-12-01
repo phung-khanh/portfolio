@@ -1,13 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import LanguageGraph from "@/features/Home/Components/LanguageGraph";
-import CommitCalendar from "@/features/Project/Components/CommitTree";
-import GitHubStats from "@/features/Project/Components/GitHubStatus";
-import ProjectCard from "@/features/Project/Components/ProjectCard";
-import {
-  fetchAllRepositories,
-  fetchOrgRepositories,
-} from "@/shared/api/github";
+import { fetchAllRepositories, fetchOrgRepositories } from "@/api/github";
+import LanguageGraph from "@/components/Home/Components/LanguageGraph";
+import CommitCalendar from "@/components/Project/Components/CommitTree";
+import GitHubStats from "@/components/Project/Components/GitHubStatus";
+import ProjectCard from "@/components/Project/Components/ProjectCard";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
@@ -25,13 +22,7 @@ export default function Projects() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("projects");
 
-  const selectedRepos = [
-    "DevPlus_QuizWebsiteAI",
-    "final",
-    "noel",
-    "portfolio",
-    "Enterprise-Web-Development_1640",
-  ];
+  const selectedRepos = [, "final", "portfolio", "tiemlen-fe"];
 
   useEffect(() => {
     const loadRepos = async () => {
@@ -44,14 +35,14 @@ export default function Projects() {
         if (!Array.isArray(orgRepos1) || !Array.isArray(orgRepos2)) {
           console.error(
             "Error: Expected an array for orgRepos, but received:",
-            orgRepos1
+            orgRepos1,
           );
           return;
         }
 
         const allRepos = [...personalRepos, ...orgRepos1, ...orgRepos2];
         const filteredRepos = allRepos.filter((repo) =>
-          selectedRepos.includes(repo.name)
+          selectedRepos.includes(repo.name),
         );
 
         setRepos(filteredRepos);

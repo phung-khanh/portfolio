@@ -33,9 +33,9 @@ export default function Header() {
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
     { path: "/project", label: "Projects" },
+    // { path: "/uiux", label: "UI/UX" },
     { path: "/resume", label: "Resume" },
     { path: "/contact", label: "Contact" },
-    { path: "/video", label: "Video" },
   ];
 
   const navbarClasses = `fixed top-0 left-0 w-full z-50 transition-all duration-300 ${

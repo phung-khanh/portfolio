@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { CommitData } from "@/shared/api/github/types/ICommitData";
-import { Repo } from "@/shared/api/github/types/IRepo";
-import { UserStats } from "@/shared/api/github/types/IUserStats";
+import { CommitData } from "./types/ICommitData";
+import { Repo } from "./types/IRepo";
+import { UserStats } from "./types/IUserStats";
 
 // Fetch top repositories
 export const fetchTopRepositories = async (
   username: string,
-  limit: number = 3
+  limit: number = 3,
 ): Promise<Repo[]> => {
   const response = await fetch(
-    `https://api.github.com/users/${username}/repos?sort=stars&per_page=${limit}`
+    `https://api.github.com/users/${username}/repos?sort=stars&per_page=${limit}`,
   );
   if (!response.ok) throw new Error(`GitHub API Error: ${response.statusText}`);
 
@@ -19,10 +19,10 @@ export const fetchTopRepositories = async (
 
 // Fetch all repositories
 export const fetchAllRepositories = async (
-  username: string
+  username: string,
 ): Promise<Repo[]> => {
   const response = await fetch(
-    `https://api.github.com/users/${username}/repos?per_page=100`
+    `https://api.github.com/users/${username}/repos?per_page=100`,
   );
   if (!response.ok) throw new Error(`GitHub API Error: ${response.statusText}`);
 
@@ -40,7 +40,7 @@ export const fetchUserStats = async (username: string): Promise<UserStats> => {
   const userData = await userResponse.json();
 
   const repoResponse = await fetch(
-    `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`
+    `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`,
   );
   if (!repoResponse.ok)
     throw new Error(`GitHub API Error: ${repoResponse.statusText}`);
@@ -49,11 +49,11 @@ export const fetchUserStats = async (username: string): Promise<UserStats> => {
   const formattedRepos = repos.map((repo: any) => formatRepo(repo));
   const totalStars = formattedRepos.reduce(
     (sum: any, repo: { stargazers_count: any }) => sum + repo.stargazers_count,
-    0
+    0,
   );
   const totalForks = formattedRepos.reduce(
     (sum: any, repo: { forks_count: any }) => sum + repo.forks_count,
-    0
+    0,
   );
 
   return {
@@ -69,10 +69,10 @@ export const fetchUserStats = async (username: string): Promise<UserStats> => {
 // Fetch commit data
 export const fetchCommitData = async (
   username: string,
-  repoName: string
+  repoName: string,
 ): Promise<CommitData[]> => {
   const response = await fetch(
-    `https://api.github.com/repos/${username}/${repoName}/commits?per_page=100`
+    `https://api.github.com/repos/${username}/${repoName}/commits?per_page=100`,
   );
   if (!response.ok) throw new Error(`GitHub API Error: ${response.statusText}`);
 
@@ -85,7 +85,7 @@ export const fetchCommitData = async (
 
 // Fetch organization repositories
 export const fetchOrgRepositories = async (
-  orgName: string
+  orgName: string,
 ): Promise<Repo[]> => {
   const response = await fetch(`https://api.github.com/orgs/${orgName}/repos`);
   if (!response.ok) throw new Error(`GitHub API Error: ${response.statusText}`);

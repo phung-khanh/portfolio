@@ -1,5 +1,5 @@
-import { fetchUserStats } from "@/shared/api/github";
-import { UserStats } from "@/shared/api/github/types/IUserStats";
+import { fetchUserStats } from "@/api/github";
+import { UserStats } from "@/api/github/types/IUserStats";
 import { useEffect, useState } from "react";
 
 export default function GitHubStats({ username }: { username: string }) {

@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev --turbopack --experimental-https",
+    "dev:https": "next dev --turbopack --experimental-https",
+    "setup:https": "node scripts/generate-ssl-certs.js",
     "build": "next build",
     "start": "next start",
+    "start:https": "next start --experimental-https",
     "lint": "next lint"
   },
   "dependencies": {
